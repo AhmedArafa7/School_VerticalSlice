@@ -6,7 +6,7 @@ using School_VerticalSlice.Shared;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
-namespace School_VerticalSlice.Features.Admin
+namespace School_VerticalSlice.Features.Admin.TeacherFeatures
 {
     public record TeacherResponce(
         int Id,

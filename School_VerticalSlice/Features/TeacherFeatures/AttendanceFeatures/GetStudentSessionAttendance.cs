@@ -4,7 +4,7 @@ using School_VerticalSlice.Shared;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
-namespace School_VerticalSlice.Features.TeacherFeatures
+namespace School_VerticalSlice.Features.TeacherFeatures.AttendanceFeatures
 {
     public record GetStudentSessionAttendanceResponse(
         int Week,
@@ -47,7 +47,6 @@ namespace School_VerticalSlice.Features.TeacherFeatures
 
             var startDate = termStartDate.Value.ToDateTime(TimeOnly.MinValue);
 
-            // 3. حساب رقم الأسبوع داخل الداتابيز مباشرة
             var studentSessionAttendance = await _context.Attendances
                 .AsNoTracking()
                 .Where(a => a.SessionId == request.sessionId

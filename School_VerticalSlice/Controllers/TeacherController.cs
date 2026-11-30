@@ -5,6 +5,7 @@ using School_VerticalSlice.Features.TeacherFeatures.QuizFeatures;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using School_VerticalSlice.Features.TeacherFeatures.AttendanceFeatures;
 
 namespace School_VerticalSlice.Controllers
 {
@@ -18,6 +19,8 @@ namespace School_VerticalSlice.Controllers
         [HttpGet("GetHisClassStudents/{ClassId}")]
         public Task<ActionResult> GetHisClassStudents(int ClassId, CancellationToken ct)
             => SendAsync(new GetHisClassStudentsCommand(ClassId), ct);
+
+        #region Attendence
 
         [HttpPost("PostStudentsAttendence")]
         public Task<ActionResult> PostStudentsAttendence([FromBody] PostStudentsAttendenceCommand command, CancellationToken ct)
@@ -34,7 +37,9 @@ namespace School_VerticalSlice.Controllers
         [HttpPut("PutSpecificAttendance")]
         public Task<ActionResult> PutSpecificAttendance([FromBody] PutSpecificAttendanceCommand command, CancellationToken ct)
             => SendAsync(command, ct);
+        #endregion
 
+        #region Quiz
         [HttpPost("CreateQuiz")]
         public Task<ActionResult> CreateQuiz([FromBody] CreateQuizCommand command, CancellationToken ct)
             => SendAsync(command, ct);
@@ -59,6 +64,10 @@ namespace School_VerticalSlice.Controllers
         public Task<ActionResult> GetQuizStudents(int QuizId, CancellationToken ct)
             => SendAsync(new GetQuizStudentsQuery(QuizId), ct);
 
+        [HttpGet("GetEssayAnswers/{QuizId}")]
+        public Task<ActionResult> GetEssayAnswers(int QuizId, CancellationToken ct)
+            => SendAsync(new GetEssayAnswersCommand(QuizId), ct);
+
         [HttpPost("GradeEssayAnswers")]
         public Task<ActionResult> GradeEssayAnswers([FromBody] GradeEssayAnswersCommand command, CancellationToken ct)
             => SendAsync(command, ct);
@@ -66,5 +75,7 @@ namespace School_VerticalSlice.Controllers
         [HttpGet("GetStudentEssayAnswers/{QuizId}/{StudentId}")]
         public Task<ActionResult> GetStudentEssayAnswers(int QuizId,int StudentId, CancellationToken ct)
             => SendAsync(new GetStudentEssayAnswersQuery(QuizId, StudentId), ct);
+
+        #endregion
     }
 }

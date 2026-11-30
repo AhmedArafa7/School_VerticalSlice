@@ -1,18 +1,15 @@
 ﻿using FluentValidation;
-using School_VerticalSlice.Entities;
 using School_VerticalSlice.Infrastructure;
 using School_VerticalSlice.Infrastructure.Services;
 using School_VerticalSlice.Shared;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
-using System.Globalization;
+using School_VerticalSlice.Entities;
 
-namespace School_VerticalSlice.Features.TeacherFeatures
+namespace School_VerticalSlice.Features.TeacherFeatures.AttendanceFeatures
 {
     public record PostStudentsAttendenceCommand(
-        int ClassId,
         int SessionId,
-        DateTime toDay,
         List<int> studentsIds
         ) : IRequest<Result<string>>;
 
@@ -20,9 +17,7 @@ namespace School_VerticalSlice.Features.TeacherFeatures
     {
         public PostStudentsAttendenceValidator()
         {
-            RuleFor(s => s.ClassId)
-                .GreaterThan(0)
-                .WithMessage("Class ID is required.");
+
             RuleFor(s => s.SessionId)
                 .GreaterThan(0)
                 .WithMessage("session ID is required.");
@@ -60,12 +55,19 @@ namespace School_VerticalSlice.Features.TeacherFeatures
             if (!Isautherized)
                 return Error.Unauthorized("unauthorize request", $"You are unauthorized on that class");
 
-            var classStudents = await _context.Classes
+            //var classStudents = await _context.Classes
+            //    .AsNoTracking()
+            //    .Where(c => c.Id == request.ClassId)
+            //    .SelectMany(c => c.Students)
+            //    .Select(s=> s.Id)
+            //    .ToListAsync(cancellationToken);
+
+            var classStudents = await _context.Sessions
                 .AsNoTracking()
-                .Where(c => c.Id == request.ClassId)
-                .SelectMany(c => c.Students)
-                .Select(s=> s.Id)
-                .ToListAsync(cancellationToken);
+                .Where(s => s.Id == request.SessionId)
+                .SelectMany(s => s.Schedule.Classes.Students)
+                .Select(s=>s.Id)
+                .ToListAsync();
 
             foreach (var student in request.studentsIds)
             {
@@ -75,13 +77,17 @@ namespace School_VerticalSlice.Features.TeacherFeatures
                 }
             }
 
+            var startWeek = DateTime.Today.AddDays(-7);
+            var endWeek = startWeek.AddDays(8);
             var IsAttendExist = await _context.Attendances
                 .AsNoTracking()
                 .Where(s => s.Session.Id == request.SessionId
-                                && s.CreatedAt.Date == request.toDay.Date)
+                         && s.CreatedAt >= startWeek
+                         && s.CreatedAt < endWeek
+                         )
                 .Select(s=> new {
                     studentId = s.StudentId,
-                    sessionId = s.StudentId
+                    sessionId = s.SessionId
                 })
                 .ToListAsync();
 

@@ -25,7 +25,7 @@ namespace School_VerticalSlice.Features.Admin.ScheduleFeatures
     public record DaySessionsDTO(
         SessionEnum Session,
         int TeacherId,
-        Subject? Subject
+        Subject Subject
         );
     public class AddClassScheduleValidator : AbstractValidator<AddClassScheduleCommand>
     {
@@ -51,7 +51,7 @@ namespace School_VerticalSlice.Features.Admin.ScheduleFeatures
                     sessions.RuleFor(x => x.TeacherId)
                         .GreaterThan(0).WithMessage("Invalid teacher ID.");
                     sessions.RuleFor(x => x.Subject)
-                    .IsInEnum().WithMessage("Invalid subject.").When(x => x.Subject != null);
+                    .IsInEnum().WithMessage("Invalid subject.");
                 });
             });
 
@@ -102,7 +102,6 @@ namespace School_VerticalSlice.Features.Admin.ScheduleFeatures
             }
 
 
-
             var ClassRequest = new Class
             {
                 ClassCode = request.Class,
@@ -119,7 +118,7 @@ namespace School_VerticalSlice.Features.Admin.ScheduleFeatures
                     {
                         Day = day.Day,
                         SessionNumber = s.Session,
-                        Subjects = s.Subject ?? Subject.None,
+                        Subjects = s.Subject,
                         TeacherId = s.TeacherId,
                     }))
                     .ToList()

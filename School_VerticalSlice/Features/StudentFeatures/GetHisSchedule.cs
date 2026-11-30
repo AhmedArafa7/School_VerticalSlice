@@ -26,7 +26,7 @@ namespace School_VerticalSlice.Features.StudentFeatures
         SessionEnum Session,
         Building Building,
         ClassEnum Class,
-        Subject? Subject
+        Subject Subject
     );
 
     public record GetHisScheduleCommand() : IRequest<Result<StudentScheduleResponse>>;

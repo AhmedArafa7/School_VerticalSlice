@@ -4,7 +4,7 @@ using School_VerticalSlice.Shared;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
-namespace School_VerticalSlice.Features.Admin
+namespace School_VerticalSlice.Features.Admin.StudentFeatures
 {
     public record StudentResponce(
         int Id,

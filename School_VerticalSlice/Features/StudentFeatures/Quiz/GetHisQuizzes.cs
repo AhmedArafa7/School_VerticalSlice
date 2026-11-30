@@ -13,7 +13,8 @@ namespace School_VerticalSlice.Features.StudentFeatures.Quiz
         DateTime StartTime,
         DateTime EndTime,
         int Duration,
-        Subject Subject
+        Subject Subject,
+        float? TotalDegree
         );
     public record GetHisQuizzesCommand() : IRequest<Result<List<GetHisQuizzesResponse>>>;
 
@@ -40,8 +41,12 @@ namespace School_VerticalSlice.Features.StudentFeatures.Quiz
                     q.Starttime,
                     q.Endtime,
                     q.Duration,
-                    q.Subject
-                )).ToListAsync();
+                    q.Subject,
+                    q.StudentQuiz.Where(q=>q.StudentId == currentUserId).Select(q=>q.TotalDegree).FirstOrDefault()
+                ))
+                .ToListAsync();
+
+            questions = questions.OrderBy(q => q.Subject).ToList();
             // add status , total degree
 
             return questions;

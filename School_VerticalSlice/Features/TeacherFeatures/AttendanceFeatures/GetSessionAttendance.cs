@@ -4,7 +4,7 @@ using School_VerticalSlice.Shared;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
-namespace School_VerticalSlice.Features.TeacherFeatures
+namespace School_VerticalSlice.Features.TeacherFeatures.AttendanceFeatures
 {
     public record SessionAttendanceResponse(
         int StudentId,
@@ -34,14 +34,14 @@ namespace School_VerticalSlice.Features.TeacherFeatures
 
             if (!autherized)
                 return Error.Unauthorized("You are not authorized to access this session's attendance.");
-
-            var schedulesQuery = _context.Attendances
+            var today = DateTime.Today.AddDays(-7);
+            var schedulesQuery = _context.Students
                 .AsNoTracking()
-                .Where(a=>a.SessionId == request.sessionId)
+                .Where(a=>a.Class.Schedules.Sessions.Any(s=>s.Id == request.sessionId))
                 .Select(s => new SessionAttendanceResponse(
-                    StudentId: s.StudentId,
-                    StudentName: s.Student.User.Name,
-                    Status: s.IsAttended
+                    StudentId: s.Id,
+                    StudentName: s.User.Name,
+                    Status: s.Attendances.Where(a=>a.CreatedAt > today).Select(a=>a.IsAttended).FirstOrDefault()
                 ));
 
             var teacherSchedules = await schedulesQuery.ToListAsync(cancellationToken);

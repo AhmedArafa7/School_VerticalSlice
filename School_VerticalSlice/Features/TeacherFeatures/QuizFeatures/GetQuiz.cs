@@ -20,7 +20,7 @@ namespace School_VerticalSlice.Features.TeacherFeatures.QuizFeatures
         List<GetQuestionResponce> QuestionResponces
         );
     public record GetQuestionResponce(
-        string Question,
+        string QuestionText,
         List<string>? Choices,
         string CorrectAnswer,
         float Degree
@@ -65,7 +65,7 @@ namespace School_VerticalSlice.Features.TeacherFeatures.QuizFeatures
                     Endtime: q.Endtime,
                     Duration: q.Duration,
                     QuestionResponces: q.Question.Select(qe => new GetQuestionResponce(
-                                            Question: qe.question,
+                                            QuestionText: qe.question,
                                             Choices: qe.Choices,
                                             CorrectAnswer: qe.CorrectAnswer,
                                             Degree: qe.Degree

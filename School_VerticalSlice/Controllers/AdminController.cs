@@ -1,10 +1,11 @@
 ﻿using School_VerticalSlice.Entities;
-using School_VerticalSlice.Features.Admin;
 using School_VerticalSlice.Features.Admin.ScheduleFeatures;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using School_VerticalSlice.Features.Admin.TermStartDate;
+using School_VerticalSlice.Features.Admin.StudentFeatures;
+using School_VerticalSlice.Features.Admin.TeacherFeatures;
 
 namespace School_VerticalSlice.Controllers
 {

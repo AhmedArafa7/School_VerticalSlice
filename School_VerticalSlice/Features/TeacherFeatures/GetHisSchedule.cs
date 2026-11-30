@@ -6,13 +6,9 @@ using School_VerticalSlice.Infrastructure.Services;
 using School_VerticalSlice.Shared;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
-using static System.Collections.Specialized.BitVector32;
 
 namespace School_VerticalSlice.Features.TeacherFeatures
 {
-    public record TeacherScheduleResponse(
-        List<TeacherDaySchedule> TeacherSchedule
-    );
 
     public record TeacherDaySchedule(
         DayOfWeek Day,
@@ -29,9 +25,9 @@ namespace School_VerticalSlice.Features.TeacherFeatures
         Subject? Subject
     );
 
-    public record GetHisScheduleCommand() : IRequest<Result<TeacherScheduleResponse>>;
+    public record GetHisScheduleCommand() : IRequest<Result<List<TeacherDaySchedule>>>;
 
-    public class GetHisScheduleHandler : IRequestHandler<GetHisScheduleCommand, Result<TeacherScheduleResponse>>
+    public class GetHisScheduleHandler : IRequestHandler<GetHisScheduleCommand, Result<List<TeacherDaySchedule>>>
     {
         private readonly ApplicationDbContext _context;
         private readonly ICurrentUserService _currentUser;
@@ -41,7 +37,7 @@ namespace School_VerticalSlice.Features.TeacherFeatures
             _context = context;
             _currentUser = currentUser;
         }
-        public async Task<Result<TeacherScheduleResponse>> Handle(GetHisScheduleCommand request, CancellationToken cancellationToken)
+        public async Task<Result<List<TeacherDaySchedule>>> Handle(GetHisScheduleCommand request, CancellationToken cancellationToken)
         {
             var RequeredDays = Enum.GetValues<DayOfWeek>().ToList();
             var currentUserId = _currentUser.UserId;
@@ -81,7 +77,7 @@ namespace School_VerticalSlice.Features.TeacherFeatures
                 .ToList();
 
 
-            return new TeacherScheduleResponse(teacherScheduleList);
+            return new List<TeacherDaySchedule>(teacherScheduleList);
         }
     }
 }
